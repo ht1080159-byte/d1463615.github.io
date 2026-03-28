@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星光占卜屋</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1b1536, #2d1f5e, #472f92);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 24px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #e8dcff;
+      line-height: 1.8;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .panel h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: #fff2b2;
+    }
+
+    .question-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #f6ecff;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    select {
+      background: #fff;
+      color: #333;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .draw-btn {
+      background: linear-gradient(135deg, #ffd86f, #ff9f43);
+      color: #3d245a;
+      margin-top: 10px;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      margin-top: 12px;
+    }
+
+    .result-card {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .result-placeholder {
+      color: #d8cbff;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 216, 111, 0.2);
+      color: #ffe28b;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .result-title {
+      font-size: 1.8rem;
+      color: #fff2b2;
+      margin-bottom: 14px;
+    }
+
+    .result-text {
+      line-height: 1.9;
+      color: #f5ecff;
+      margin-bottom: 14px;
+    }
+
+    .result-line {
+      background: rgba(255,255,255,0.1);
+      border-left: 4px solid #ffd86f;
+      padding: 12px;
+      border-radius: 12px;
+      line-height: 1.8;
+      color: #fff;
+    }
+
+    .tips {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #dccfff;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 24px 28px;
+      color: #d7ccff;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>✨ 星光占卜屋 ✨</h1>
+      <p>
+        選擇你現在最想知道的主題，按下按鈕後，
+        讓今天的宇宙訊息為你揭曉工作、學業、愛情與金錢運勢！
+      </p>
+    </div>
+
+    <div class="main">
+      <div class="panel">
+        <h2>開始你的占卜</h2>
+
+        <div class="question-group">
+          <label for="topic">你想占卜哪個面向？</label>
+          <select id="topic">
+            <option value="random">綜合運勢（隨機）</option>
+            <option value="work">工作運</option>
+            <option value="study">學業運</option>
+            <option value="love">愛情運</option>
+            <option value="money">金錢運</option>
+          </select>
+        </div>
+
+        <div class="question-group">
+          <label for="mood">你現在的心情？</label>
+          <select id="mood">
+            <option value="calm">平靜</option>
+            <option value="excited">期待</option>
+            <option value="tired">疲累</option>
+            <option value="nervous">緊張</option>
+          </select>
+        </div>
+
+        <button class="draw-btn" onclick="drawFortune()">🔮 開始占卜</button>
+        <button class="reset-btn" onclick="resetFortune()">再占卜一次</button>
+
+        <div class="tips">
+          <strong>網站特色：</strong><br>
+          1. 單檔 HTML，可直接上傳 GitHub Pages。<br>
+          2. 占卜資料集中在 JavaScript 陣列，方便老師要求修改時快速調整。<br>
+          3. 無需外部圖片與套件，完全符合靜態網站格式。
+        </div>
+      </div>
+
+      <div class="panel result-card" id="resultBox">
+        <div class="result-placeholder">
+          還沒有抽出結果喔！<br>
+          選擇類型後按下「開始占卜」，宇宙就會給你今天的提示 ✨
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      本網站為靜態占卜互動網站示範｜HTML + CSS + JavaScript
+    </footer>
+  </div>
+
+  <script>
+    // =============================
+    // 占卜資料區（之後想改主題，直接改這裡）
+    // =============================
+    const fortunes = [
+      {
+        category: "work",
+        name: "旭日開工運",
+        description: "今天的工作運相當穩定，適合把拖延已久的事情一口氣完成。只要先處理最重要的一件事，整體效率就會明顯提升。",
+        ending: "別怕開始慢，今天的你屬於越做越順型。"
+      },
+      {
+        category: "work",
+        name: "低調逆轉運",
+        description: "表面上看起來進度普通，但其實你正默默累積實力。今天適合觀察周圍變化，避免衝動表態，晚點反而能抓到更好的時機。",
+        ending: "安靜不是沒實力，是在等你帥氣出手。"
+      },
+      {
+        category: "study",
+        name: "學神降臨運",
+        description: "今天的學業運非常不錯，特別適合背誦、整理重點與複習考試內容。原本看不懂的地方，現在也比較容易突然開竅。",
+        ending: "你的大腦今天偷偷開了加速模式。"
+      },
+      {
+        category: "study",
+        name: "臨門一腳運",
+        description: "你離真正掌握內容只差最後一點耐心。今天若願意多看一遍筆記、多做一題練習，成果會比平常更有感。",
+        ending: "撐過現在這一下，你會發現自己其實很強。"
+      },
+      {
+        category: "love",
+        name: "心動微光運",
+        description: "今天在感情方面容易出現讓你偷偷在意的小互動，也許是一句關心、一個眼神，或是一段比平常更自然的對話。",
+        ending: "愛情不一定轟轟烈烈，有時候是安靜地剛剛好。"
+      },
+      {
+        category: "love",
+        name: "甜而不膩運",
+        description: "你今天的感情運走溫柔路線，適合主動表達善意。單身的人有機會拉近與他人的距離，有伴的人則適合好好聊天、化解誤會。",
+        ending: "一句真心話，勝過一百句尷尬的試探。"
+      },
+      {
+        category: "money",
+        name: "穩穩進帳運",
+        description: "今天的金錢運不錯，雖然不一定有意外之財，但很適合檢查花費、規劃預算，會讓你未來更安心。",
+        ending: "錢沒有亂跑，就是你今天最大的勝利。"
+      },
+      {
+        category: "money",
+        name: "理性守財運",
+        description: "今天容易遇到想買的東西，但宇宙提醒你先冷靜三分鐘。只要克制衝動消費，你的荷包就會對你露出感謝的微笑。",
+        ending: "先把購物車放著，明天再看也不遲。"
+      },
+      {
+        category: "all",
+        name: "全能閃耀運",
+        description: "今天整體運勢偏亮眼，無論是工作、學業、人際還是心情，都有機會往好的方向前進。最重要的是保持自信，不要自己先退縮。",
+        ending: "你今天不是普通發光，是有點刺眼的那種亮。"
+      },
+      {
+        category: "all",
+        name: "慢慢變好運",
+        description: "今天不一定會有戲劇化的好事發生，但很多細節都會默默往好的方向調整。只要你願意穩穩走，結果不會讓你失望。",
+        ending: "真正厲害的幸運，是讓你一步一步變更好。"
+      }
+    ];
+
+    function getFilteredFortunes(topic) {
+      if (topic === "random") {
+        return fortunes;
+      }
+      return fortunes.filter(item => item.category === topic || item.category === "all");
+    }
+
+    function moodMessage(mood) {
+      const moodMap = {
+        calm: "你現在的狀態很穩，適合把這份平靜轉成判斷力。",
+        excited: "你的期待感很強，今天特別適合主動出擊。",
+        tired: "你最近有點累了，宇宙提醒你：休息也是前進的一部分。",
+        nervous: "你雖然緊張，但其實這代表你很在意，也很有機會做好。"
+      };
+      return moodMap[mood];
+    }
+
+    function drawFortune() {
+      const topic = document.getElementById("topic").value;
+      const mood = document.getElementById("mood").value;
+      const resultBox = document.getElementById("resultBox");
+
+      const pool = getFilteredFortunes(topic);
+      const randomIndex = Math.floor(Math.random() * pool.length);
+      const selected = pool[randomIndex];
+
+      resultBox.innerHTML = `
+        <div class="badge">今日宇宙訊息</div>
+        <div class="result-title">${selected.name}</div>
+        <div class="result-text">
+          ${selected.description}
+        </div>
+        <div class="result-line">
+          <strong>心情提示：</strong>${moodMessage(mood)}<br>
+          <strong>鼓勵結語：</strong>${selected.ending}
+        </div>
+      `;
+    }
+
+    function resetFortune() {
+      document.getElementById("topic").value = "random";
+      document.getElementById("mood").value = "calm";
+      document.getElementById("resultBox").innerHTML = `
+        <div class="result-placeholder">
+          已經重設完成！<br>
+          再次選擇你的狀態，按下「開始占卜」抽出新的運勢吧 ✨
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
